@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: nginx-alert-rules
+  namespace: monitoring
+spec:
+  groups:
+  - name: nginx-alerts
+    rules:
+    - alert: HighRequestRate
+      expr: rate(nginx_http_requests_total[1m]) > 10
+      for: 30s
+      labels:
+        severity: critical
+      annotations:
+        summary: "High NGINX Request Rate"
+        description: "NGINX is receiving more than 10 requests per second."

@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-nginx-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  nginx-dashboard.json: |
+    {
+      "title": "NGINX Metrics Dashboard",
+      "panels": [
+        {
+          "type": "graph",
+          "title": "Requests per Second",
+          "targets": [{
+            "expr": "rate(nginx_http_requests_total[1m])"
+          }]
+        },
+        {
+          "type": "graph",
+          "title": "Active Connections",
+          "targets": [{
+            "expr": "nginx_connections_active"
+          }]
+        }
+      ]
+    }
